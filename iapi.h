@@ -4,7 +4,7 @@
 #if defined(_WINDLL)
 #define EXPORT __declspec(dllexport)
 #else
-#define EXPORT __declspec(dllimport)
+#define EXPORT __decpspec(dllimport)
 #endif
 #else
 #if defined(__linux__) || defined(__APPLE__)

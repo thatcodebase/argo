@@ -3,6 +3,8 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="argo.vcxproj" Id="c4ab0c31-0cfe-48a2-9431-8f9e8167445a" />
-  <Project Path="libargo.vcxproj" Id="d04981a4-c627-4c28-bbbf-911073c35221" />
+  <Project Path="argo.vcxproj" Id="005dbbd2-2081-499a-adb1-ea5c46a3ae1b" />
+  <Project Path="libargo.vcxproj" Id="18e81711-7fdc-4c97-b22b-8b3b11c01792" />
+  <Project Path="testargo.vcxproj" Id="db46713c-c28b-44c9-81a3-dc8efb671efc" />
 </Solution>
+

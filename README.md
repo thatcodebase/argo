@@ -6,6 +6,7 @@ Argo is a multi-protocol communication service written in C++ for Linux, macOS, 
 
 ## Repository Structure
 ```
+.vscode ------------------------ launch.json                VS Code launch script for gdb and lldb
 windows ----+---- v141 ----+---- argo.props                 VS 2017 properties, solution, projects
             |              +---- argo.sln
             |              +---- argo.vcxproj
@@ -14,6 +15,7 @@ windows ----+---- v141 ----+---- argo.props                 VS 2017 properties, 
             |              +---- libargo.vcxproj
             |              +---- libargo.vcxproj.filters
             |              +---- libargo.vcxproj.user
+            |              +---- make.bat                   MSBuild script
             |              +---- testargo.vcxproj
             |              +---- testargo.vcxproj.filters
             |              +---- testargo.vcxproj.user
@@ -24,14 +26,9 @@ windows ----+---- v141 ----+---- argo.props                 VS 2017 properties, 
 .editorconfig
 .gdbinit
 .gitignore
-argo.cfg
-argo.conf
-argo.json
 CMakeLists.txt
 LICENSE
-LINUX.md
 README.md
-WINDOWS.md
 (additional source code files)
 ```
 
@@ -52,6 +49,6 @@ WINDOWS.md
 
 ```
 C:\Windows\System32> cd C:\repos\argo
-C:\repos\beryl> MSBuild windows\v145\argo.slnx /p:Configuration=Debug   /p:Platform=x64 /p:OutDir=..\build\Debug\
-C:\repos\beryl> MSBuild windows\v145\argo.slnx /p:Configuration=Release /p:Platform=x64 /p:OutDir=..\build\Release\
+C:\repos\argo> MSBuild windows\v145\argo.slnx /p:Configuration=Debug   /p:Platform=x64 /p:OutDir=..\build\Debug\
+C:\repos\argo> MSBuild windows\v145\argo.slnx /p:Configuration=Release /p:Platform=x64 /p:OutDir=..\build\Release\
 ```
