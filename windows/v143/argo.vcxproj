@@ -26,6 +26,9 @@
       <Project>{18e81711-7fdc-4c97-b22b-8b3b11c01792}</Project>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\argo.h" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>15.0</VCProjectVersion>
     <ProjectGuid>{005DBBD2-2081-499A-ADB1-EA5C46A3AE1B}</ProjectGuid>

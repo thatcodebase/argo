@@ -5,10 +5,10 @@ if "%1" == "clean" (
 	exit /b
 )
 Setlocal
-msbuild -m argo.sln /p:Configuration=Debug /p:Platform=x64
-msbuild -m argo.sln /p:Configuration=Release /p:Platform=x64
-msbuild -m argo.sln /p:Configuration=Debug /p:Platform=x86
-msbuild -m argo.sln /p:Configuration=Release /p:Platform=x86
+msbuild -m argo.slnx /p:Configuration=Debug /p:Platform=x64
+msbuild -m argo.slnx /p:Configuration=Release /p:Platform=x64
+msbuild -m argo.slnx /p:Configuration=Debug /p:Platform=x86
+msbuild -m argo.slnx /p:Configuration=Release /p:Platform=x86
 Endlocal
 if "%1" == "install" (
 	copy x64\Release\libargo.dll C:\Windows\system32

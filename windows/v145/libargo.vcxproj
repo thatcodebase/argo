@@ -22,7 +22,7 @@
     <VCProjectVersion>15.0</VCProjectVersion>
     <ProjectGuid>{18E81711-7FDC-4C97-B22B-8B3B11C01792}</ProjectGuid>
     <RootNamespace>libargo</RootNamespace>
-    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -123,12 +123,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\api.cpp" />
+    <ClCompile Include="..\..\base64.cpp" />
     <ClCompile Include="..\..\driver.cpp" />
+    <ClCompile Include="..\..\random.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\api.h" />
+    <ClInclude Include="..\..\ascii.h" />
+    <ClInclude Include="..\..\base64.h" />
     <ClInclude Include="..\..\driver.h" />
     <ClInclude Include="..\..\iapi.h" />
     <ClInclude Include="..\..\idriver.h" />
+    <ClInclude Include="..\..\random.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

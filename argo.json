@@ -1,0 +1,84 @@
+{
+  ".kind": "obj",
+  "version": {
+    ".kind": "param",
+    ".type": "string",
+    ".default": "1.0.0.0",
+    ".access": "c"
+  },
+  "configuration": {
+    ".kind": "obj",
+    "device": {
+      ".kind": "obj",
+      "classname": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "argo.device",
+        ".access": "c"
+      },
+      "descriptorlocation": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "argo.json",
+        ".access": "c"
+      },
+      "devicestate": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "Running",
+        ".access": "ro"
+      },
+      "family": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "device",
+        ".access": "c"
+      },
+      "guid": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "58a00a62-531c-42ff-ae36-75dc0975c4a9",
+        ".access": "ro"
+      },
+      "label": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "Argo Device"
+      },
+      "location": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": ""
+      },
+      "manufacturer": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "ThatCodeBase",
+        ".access": "c"
+      },
+      "model": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "",
+        ".access": "c"
+      },
+      "name": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "Argo"
+      },
+      "protocolversion": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "1.0.0.0",
+        ".access": "c"
+      },
+      "version": {
+        ".kind": "param",
+        ".type": "string",
+        ".default": "1.0.0.0",
+        ".access": "ro"
+      }
+    }
+  }
+}

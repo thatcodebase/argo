@@ -27,7 +27,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
 endif()
 
 set (LIB_SRCS
+    api.cpp
+    base64.cpp
     driver.cpp
+    random.cpp
 )
 
 set (PUB_HDRS
@@ -95,6 +98,6 @@ install(TARGETS testargo argo
 )
 
 install(FILES "${CMAKE_SOURCE_DIR}/argo.cfg"
-              "${CMAKE_SOURCE_DIR}/descriptor.json"
+              "${CMAKE_SOURCE_DIR}/argo.json"
     DESTINATION "${INSTALL_CONFIG_DIR}"
 )
