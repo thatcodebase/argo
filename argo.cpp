@@ -26,5 +26,7 @@ int __cdecl main(int argc, char* argv[])
 
     driver.Run(argc, argv);
 
-    return 0; // to-do: return app-error from logger.
+    //  TODO: Return an application error from the logger when available.
+
+    return 0;
 }

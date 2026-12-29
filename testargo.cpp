@@ -35,22 +35,22 @@ const char Bin2AscPrt[] = {
 };
 
 const uint32_t ByteOnes[256] = {
-    0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, // 00-0F
-    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, // 10-1F
-    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, // 20-2F
-    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, // 30-3F
-    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, // 40-4F
-    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, // 50-5F
-    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, // 60-6F
-    3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7, // 70-7F
-    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, // 80-8F
-    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, // 90-9F
-    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, // A0-AF
-    3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7, // B0-BF
-    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, // C0-CF
-    3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7, // D0-DF
-    3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7, // E0-EF
-    4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 8 // FF-FF
+    0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4, //  00-0F
+    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, //  10-1F
+    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, //  20-2F
+    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, //  30-3F
+    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, //  40-4F
+    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, //  50-5F
+    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, //  60-6F
+    3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7, //  70-7F
+    1, 2, 2, 3, 2, 3, 3, 4, 2, 3, 3, 4, 3, 4, 4, 5, //  80-8F
+    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, //  90-9F
+    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, //  A0-AF
+    3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7, //  B0-BF
+    2, 3, 3, 4, 3, 4, 4, 5, 3, 4, 4, 5, 4, 5, 5, 6, //  C0-CF
+    3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7, //  D0-DF
+    3, 4, 4, 5, 4, 5, 5, 6, 4, 5, 5, 6, 5, 6, 6, 7, //  E0-EF
+    4, 5, 5, 6, 5, 6, 6, 7, 5, 6, 6, 7, 6, 7, 7, 8 //  FF-FF
 };
 
 uint8_t ByteRuns[128][8] = {
@@ -202,7 +202,7 @@ uint8_t ByteRuns[128][8] = {
 bool _all = false;
 bool _dump = false;
 
-void dumpMem(uint8_t* p, size_t len)
+void DumpMem(uint8_t* p, size_t len)
 {
     uint16_t adr = 0;
     uint16_t col = 0;
@@ -234,17 +234,20 @@ void dumpMem(uint8_t* p, size_t len)
     }
 }
 
-void testFastRandom()
+void TestFastRandom()
 {
     int i;
     uint32_t h, j;
+    //  Store the random sample as words and bytes for the statistical tests.
     union {
-        uint32_t k[640]; // 20,480 bits
+        uint32_t k[640];
         uint8_t kb[2560];
     } kval;
-    uint32_t nybs[16]; // nybble accumulators
-    uint32_t a[8]; // 1's run lengths
-    uint32_t b[8]; // 0's run lengths
+    //  Count occurrences of each four-bit value for the poker test.
+    uint32_t nybs[16];
+    //  Track one-bit and zero-bit run counts by run length.
+    uint32_t a[8];
+    uint32_t b[8];
     double dbl, dbl2;
     uint8_t l, m, v, x, y, z;
     Random rand;
@@ -262,8 +265,9 @@ void testFastRandom()
     for (i = 1; i; i <<= 1) {
         dbl = 0;
         for (j = 0; j < 640; j++) {
-            if (kval.k[j] & i)
+            if (kval.k[j] & i) {
                 dbl++;
+            }
         }
         dbl /= 640;
         printf(" 0x%08X = %lf %s\n", i, dbl, ((dbl >= 0.55) || (dbl < 0.45) ? "<--" : " "));
@@ -310,35 +314,48 @@ void testFastRandom()
         v = (uint8_t)(y ? ~x : x);
         if (y == z) {
             if (m < 6) {
-                if (y)
+                if (y) {
                     a[m]--;
-                else
+                }
+                else {
                     b[m]--;
+                }
                 m = (uint8_t)(m + ByteRuns[v][0]);
-                if (m > 6)
+                if (m > 6) {
                     m = 6;
-                if (y)
+                }
+                if (y) {
                     a[m]++;
-                else
+                }
+                else {
                     b[m]++;
+                }
             }
             j = 1;
-        } else
+        }
+        else {
             j = 0;
+        }
         for (; j < 8; j++) {
             l = ByteRuns[v][j];
-            if (!l)
+            if (!l) {
                 break;
+            }
             m = (uint8_t)(l > 5 ? 6 : l);
-            if (y)
-                if (!(j & 1))
+            if (y) {
+                if (!(j & 1)) {
                     a[m]++;
-                else
+                }
+                else {
                     b[m]++;
-            else if (j & 1)
+                }
+            }
+            else if (j & 1) {
                 a[m]++;
-            else
+            }
+            else {
                 b[m]++;
+            }
         }
         z = (uint8_t)(x & 1 ? 0x80 : 0);
     }
@@ -359,7 +376,7 @@ void testFastRandom()
     printf("RANDOM::Random() time: %0.4fms  avg: %0.6fms\n\n", elapsed.count() * 1000, elapsed.count());
 }
 
-void testBase64()
+void TestBase64()
 {
     size_t len, i;
     uint8_t rec[128] = { 0 };
@@ -368,8 +385,9 @@ void testBase64()
     Random rand;
 
     printf("Testing Base64 Encoding\n");
-    if (!_dump)
+    if (!_dump) {
         printf("\n");
+    }
     for (i = 0; i < 112; i++) { rec[i] = (uint8_t)(rand.Rand()); }
     len = i;
     base64enc(enc, rec, &len);
@@ -377,11 +395,11 @@ void testBase64()
     if (_dump) {
         printf("\n");
         printf("Plain:\n");
-        dumpMem(rec, i);
+        DumpMem(rec, i);
         printf("Encoded:\n");
-        dumpMem(enc, strlen((const char*)enc));
+        DumpMem(enc, strlen((const char*)enc));
         printf("Decoded:\n");
-        dumpMem(dec, i);
+        DumpMem(dec, i);
         printf("\n");
     }
     printf("%-5s Base64 1 of 4\n", !memcmp(rec, dec, sizeof(rec)) ? "OK" : "FAIL");
@@ -396,11 +414,11 @@ void testBase64()
     if (_dump) {
         printf("\n");
         printf("Plain:\n");
-        dumpMem(rec, i);
+        DumpMem(rec, i);
         printf("Encoded:\n");
-        dumpMem(enc, strlen((const char*)enc));
+        DumpMem(enc, strlen((const char*)enc));
         printf("Decoded:\n");
-        dumpMem(dec, i);
+        DumpMem(dec, i);
         printf("\n");
     }
     printf("%-5s Base64 2 of 4\n", !memcmp(rec, dec, sizeof(rec)) ? "OK" : "FAIL");
@@ -415,11 +433,11 @@ void testBase64()
     if (_dump) {
         printf("\n");
         printf("Plain:\n");
-        dumpMem(rec, i);
+        DumpMem(rec, i);
         printf("Encoded:\n");
-        dumpMem(enc, strlen((const char*)enc));
+        DumpMem(enc, strlen((const char*)enc));
         printf("Decoded:\n");
-        dumpMem(dec, i);
+        DumpMem(dec, i);
         printf("\n");
     }
     printf("%-5s Base64 3 of 4\n", !memcmp(rec, dec, sizeof(rec)) ? "OK" : "FAIL");
@@ -434,17 +452,17 @@ void testBase64()
     if (_dump) {
         printf("\n");
         printf("Plain:\n");
-        dumpMem(rec, i);
+        DumpMem(rec, i);
         printf("Encoded:\n");
-        dumpMem(enc, strlen((const char*)enc));
+        DumpMem(enc, strlen((const char*)enc));
         printf("Decoded:\n");
-        dumpMem(dec, i);
+        DumpMem(dec, i);
         printf("\n");
     }
     printf("%-5s Base64 4 of 4\n\n", !memcmp(rec, dec, sizeof(rec)) ? "OK" : "FAIL");
 }
 
-void queryRun(const char* prompt, void(*fn)())
+void QueryRun(const char* prompt, void(*fn)())
 {
     char ch[3] = { 0 };
     if (!_all) {
@@ -459,19 +477,17 @@ void queryRun(const char* prompt, void(*fn)())
     }
 }
 
-void testRandom()
+void TestRandom()
 {
-    queryRun("Fast Random", testFastRandom);
-    //queryRun("X9.31 Random", testX931Random);
-    //queryRun("PBKDF2 Key Derivation", testPBKDF2);
+    QueryRun("Fast Random", TestFastRandom);
 }
 
-void testEncoding()
+void TestEncoding()
 {
-    queryRun("Base64 Encoding", testBase64);
+    QueryRun("Base64 Encoding", TestBase64);
 }
 
-void runTests()
+void RunTests()
 {
     printf("\n");
     printf("sizeof(short)     %2zd bytes\n", sizeof(short));
@@ -480,13 +496,13 @@ void runTests()
     printf("sizeof(long long) %2zd bytes\n", sizeof(long long));
     printf("\n");
 
-    queryRun("Pseudo-Random", testRandom);
-    queryRun("Encoding", testEncoding);
+    QueryRun("Pseudo-Random", TestRandom);
+    QueryRun("Encoding", TestEncoding);
 
     printf("Tests Completed\n");
 }
 
-int usage()
+int Usage()
 {
     printf("Usage: testargo test [all] [dump]\n");
     return 0;
@@ -497,7 +513,7 @@ int __cdecl main(int argc, char* argv[])
     printf("Argo Test Program [0.X]\n");
     printf("Copyright 2026 ThatCodeBase. MIT License.\n");
     if (argc > 4 || (argc == 2 && !strcmp(argv[1], testargo::help))) {
-        return usage();
+        return Usage();
     }
     char* args[4] = { 0 };
     for (int n = 0; n < argc; n++) {
@@ -520,9 +536,9 @@ int __cdecl main(int argc, char* argv[])
                 _dump = true;
             }
         }
-        runTests();
+        RunTests();
     } else {
-        return usage();
+        return Usage();
     }
     return 0;
 }

@@ -3,28 +3,28 @@
 #include "iapi.h"
 
 #if defined(_WIN32)
-#include <WinSock2.h> // WSADATA, SOCKET, BOOL, DWORD
-#include <ws2ipdef.h> // sockaddr_in6
-#include <WS2tcpip.h> // inet_pton
+#include <WinSock2.h> //  WSADATA, SOCKET, BOOL, DWORD
+#include <ws2ipdef.h> //  sockaddr_in6
+#include <WS2tcpip.h> //  inet_pton
 #else
 #if defined(__linux__) || defined(__APPLE__)
-#include <fcntl.h> // O_RDWR, open
-#include <netdb.h> // gethostbyname
-#include <netinet/in.h> // socket, AF_, SOCK_, IPPROTO_
-#include <signal.h> // sigaction
+#include <fcntl.h> //  O_RDWR, open
+#include <netdb.h> //  gethostbyname
+#include <netinet/in.h> //  socket, AF_, SOCK_, IPPROTO_
+#include <signal.h> //  sigaction
 #endif
-#include <arpa/inet.h> // inet_pton
-#include <cerrno> // errno
-#include <cstdarg> // var_list, va_start, vsnprintf
-#include <cstring> // memcpy, memset, strlen
-#include <sys/time.h> // gettimeofday
-#include <unistd.h> // close, STDIN_FILENO
+#include <arpa/inet.h> //  inet_pton
+#include <cerrno> //  errno
+#include <cstdarg> //  va_list, va_start, vsnprintf
+#include <cstring> //  memcpy, memset, strlen
+#include <sys/time.h> //  gettimeofday
+#include <unistd.h> //  close, STDIN_FILENO
 #endif
-#include <cstdint> // uint8_t
-#include <cstdio> // printf
-#include <cstdlib> // free
-#include <sys/stat.h> // _stat64
-#include <ctime> // time
+#include <cstdint> //  uint8_t
+#include <cstdio> //  printf
+#include <cstdlib> //  free
+#include <sys/stat.h> //  _stat64
+#include <ctime> //  time
 
 enum {
     cond_base_file = 100,

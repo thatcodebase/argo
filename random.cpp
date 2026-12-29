@@ -47,7 +47,7 @@ void Random::Seed()
 
 uint32_t Random::Rand()
 {
-    //  Uses Knuth's recommended multiplier but may be updated.
+    //  Knuth's multiplier is used in this linear congruential state update.
 
     _k = (_z >> 2) + (_w >> 3) + (_c >> 2);
     _m = _w + _w + _z + _c;
@@ -61,8 +61,9 @@ uint32_t Random::Rand()
 
 uint32_t Random::RandInRange(uint32_t lo, uint32_t hi)
 {
-    if (hi <= lo)
+    if (hi <= lo) {
         return lo;
+    }
     return(lo + (Rand() % (hi - lo)));
 }
 

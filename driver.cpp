@@ -149,7 +149,7 @@ void Driver::Stop()
         this_thread::sleep_for(chrono::milliseconds(10));
     }
 
-    //  If we have exitied the running state, join the thread if possible.
+    //  If we have exited the running state, join the thread if possible.
 
     if (!Running()) {
         if (_thread.joinable()) {
